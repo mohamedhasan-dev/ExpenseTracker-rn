@@ -73,7 +73,14 @@ export function Navbar({ state, navigation }: BottomTabBarProps) {
       canPreventDefault: true,
     });
     if (event.defaultPrevented) return;
-    if (activeRoute !== name) navigation.navigate(name);
+    if (activeRoute !== name) {
+      navigation.navigate(name);
+    } else {
+      const stack = route.state;
+      if (stack && stack.type === "stack" && (stack.index ?? 0) > 0) {
+        navigation.dispatch({ ...StackActions.popToTop(), target: stack.key });
+      }
+    }
   };
 
   // The + button: Add Transaction on top of the Transactions list
@@ -298,7 +305,7 @@ export default function PagesLayout() {
       tabBar={(props) => <Navbar {...props} />}
     >
       <Tabs.Screen name="(dashboard)" />
-      <Tabs.Screen name="(reports)" />
+      <Tabs.Screen name="(reports)" options={{ popToTopOnBlur: true }} />
       <Tabs.Screen name="(budget)" />
       <Tabs.Screen name="(settings)" />
       {/* No tab button: reached via + and "See all" */}

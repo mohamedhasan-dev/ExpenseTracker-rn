@@ -4,7 +4,7 @@ import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
 
 const { width } = Dimensions.get("window");
-const CARD_WIDTH = Math.floor((width - 48 - 24) / 3) - 1;
+export const CARD_WIDTH = Math.floor((width - 48 - 24) / 3) - 1;
 
 interface SelectableCardProps {
   label: string;

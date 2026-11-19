@@ -10,6 +10,10 @@ export default function Layout() {
       screenOptions={{
         headerShown: false,
       }}
-    />
+    >
+      <Stack.Screen name="Reports" />
+      <Stack.Screen name="CategoryAnalytics" />
+    </Stack>
   );
 }
+

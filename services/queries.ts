@@ -189,3 +189,29 @@ export function useTransactions(filters: TransactionFilters = {}) {
     staleTime: 30 * 1000,
   });
 }
+
+/* ---------- create category ---------- */
+
+export type NewCategory = {
+  name: string;
+  icon: string;
+  type: TransactionType;
+};
+
+/** Creates a custom category, then writes it straight into the cache so the tile appears immediately */
+export function useCreateCategory() {
+  const fetchAPI = useFetch();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: NewCategory) =>
+      readJson<Category>(
+        await fetchAPI(`${API_URL}/categories`, "POST", input),
+      ),
+    onSuccess: (created) => {
+      // Append to the cached array so the new tile appears without a refetch
+      queryClient.setQueryData<Category[]>(queryKeys.categories, (old) =>
+        old ? [...old, created] : [created],
+      );
+    },
+  });
+}

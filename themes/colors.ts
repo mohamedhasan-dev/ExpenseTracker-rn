@@ -63,8 +63,8 @@ export const dark_colors: ColorsType = {
 export const light_colors: ColorsType = {
   text: "hsl(211, 30%, 14%)",
   textMuted: "hsl(209, 14%, 38%)",
-  background: "hsl(203, 31%, 95%)",
-  surface: "hsl(200, 60%, 99%)",
+  background: "hsl(203, 31%, 90%)",
+  surface: "hsl(200, 60%, 97%)",
   surface2: "hsla(205, 30%, 78%, 0.55)",
   secondary: "hsl(192, 73%, 30%)",
   primary: "hsl(203, 55%, 34%)",
