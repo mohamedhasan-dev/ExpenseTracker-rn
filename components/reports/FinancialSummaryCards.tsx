@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
 import Badge from "@/components/Badge";
-import amount from "../../services/amount";
+import amount from "@/app/(pages)/services/amount";
 import type { FinancialAnalyticsSummary } from "@/services/analytics";
 
 interface FinancialSummaryCardsProps {

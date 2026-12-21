@@ -29,13 +29,13 @@ import {
 } from "@/services/analytics";
 import { startOfMonth, startOfDay } from "@/services/date";
 
-import { AnalyticsDateFilter } from "./components/AnalyticsDateFilter";
-import { FinancialSummaryCards } from "./components/FinancialSummaryCards";
-import { IncomeExpenseComparison } from "./components/IncomeExpenseComparison";
-import { CategoryExpenseDonut } from "./components/CategoryExpenseDonut";
-import { SpendingTrends } from "./components/SpendingTrends";
-import { TopCategoriesList } from "./components/TopCategoriesList";
-import { SpendingInsights } from "./components/SpendingInsights";
+import { AnalyticsDateFilter } from "@/components/reports/AnalyticsDateFilter";
+import { FinancialSummaryCards } from "@/components/reports/FinancialSummaryCards";
+import { IncomeExpenseComparison } from "@/components/reports/IncomeExpenseComparison";
+import { CategoryExpenseDonut } from "@/components/reports/CategoryExpenseDonut";
+import { SpendingTrends } from "@/components/reports/SpendingTrends";
+import { TopCategoriesList } from "@/components/reports/TopCategoriesList";
+import { SpendingInsights } from "@/components/reports/SpendingInsights";
 
 const Reports = () => {
   const { colors } = useTheme();

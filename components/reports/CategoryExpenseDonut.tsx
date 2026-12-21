@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, Pressable } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
 import PieChartComponent, { PieChartData } from "@/components/PieChart";
-import amount from "../../services/amount";
+import amount from "@/app/(pages)/services/amount";
 import type { CategoryBreakdownItem } from "@/services/analytics";
 
 interface CategoryExpenseDonutProps {

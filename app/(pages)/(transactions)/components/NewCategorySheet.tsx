@@ -24,7 +24,7 @@ import {
 import {
   suggestIcon,
   type IconName,
-} from "./categoryIcons";
+} from "@/components/categoryIcons";
 
 interface NewCategorySheetProps {
   visible: boolean;

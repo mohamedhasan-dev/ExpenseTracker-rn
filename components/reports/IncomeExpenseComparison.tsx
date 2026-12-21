@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, Pressable, ActivityIndicator, LayoutChangeEvent
 import { BarChart } from "react-native-gifted-charts";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
-import amount from "../../services/amount";
+import amount from "@/app/(pages)/services/amount";
 import type { TimeBucket } from "@/services/analytics";
 
 interface IncomeExpenseComparisonProps {

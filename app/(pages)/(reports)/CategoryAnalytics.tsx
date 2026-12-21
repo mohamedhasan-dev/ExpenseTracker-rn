@@ -7,8 +7,6 @@ import {
   Pressable,
   TouchableOpacity,
   RefreshControl,
-  Platform,
-  UIManager,
   LayoutAnimation,
   LayoutChangeEvent,
 } from "react-native";
@@ -35,10 +33,6 @@ import {
   toNumber,
   getCategorySpendingInsight,
 } from "@/services/transactions";
-
-if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
 
 type ChartType = "donut" | "bar" | "trend";
 type SortOption = "amount" | "count" | "name";
