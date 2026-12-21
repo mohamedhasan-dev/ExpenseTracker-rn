@@ -10,6 +10,7 @@ import {
   Platform,
   UIManager,
   LayoutAnimation,
+  LayoutChangeEvent,
 } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { BarChart, LineChart } from "react-native-gifted-charts";
@@ -80,6 +81,26 @@ const CategoryAnalytics = () => {
   const [chartType, setChartType] = useState<ChartType>("donut");
   const [sortBy, setSortBy] = useState<SortOption>("amount");
   const [expandedCategoryId, setExpandedCategoryId] = useState<string | null>(null);
+  const [heroWidth, setHeroWidth] = useState<number>(0);
+
+  const onHeroLayout = (e: LayoutChangeEvent) => {
+    const w = Math.round(e.nativeEvent.layout.width);
+    if (w > 0 && w !== heroWidth) {
+      setHeroWidth(w);
+    }
+  };
+
+  const yAxisLabelWidth = 48;
+  const heroAvailableWidth = heroWidth > 36 ? heroWidth - 36 : undefined;
+  const trendRightPadding = 18;
+  const trendPlotWidth =
+    heroAvailableWidth && heroAvailableWidth > yAxisLabelWidth + trendRightPadding
+      ? heroAvailableWidth - yAxisLabelWidth - trendRightPadding
+      : undefined;
+  const rulesLength =
+    heroAvailableWidth && heroAvailableWidth > yAxisLabelWidth
+      ? heroAvailableWidth - yAxisLabelWidth
+      : undefined;
 
   const palette = useMemo(() => getCategoryPalette(colors), [colors]);
 
@@ -277,6 +298,26 @@ const CategoryAnalytics = () => {
     };
   }, [expenseByCategory, palette, colors.textMuted]);
 
+  const barYAxisLabelTexts = useMemo(() => {
+    const step = barMaxValue / 3;
+    return [
+      amount(0, { compact: true }),
+      amount(step, { compact: true }),
+      amount(step * 2, { compact: true }),
+      amount(barMaxValue, { compact: true }),
+    ];
+  }, [barMaxValue]);
+
+  const lineYAxisLabelTexts = useMemo(() => {
+    const step = lineMaxValue / 3;
+    return [
+      amount(0, { compact: true }),
+      amount(step, { compact: true }),
+      amount(step * 2, { compact: true }),
+      amount(lineMaxValue, { compact: true }),
+    ];
+  }, [lineMaxValue]);
+
   // Donut chart data
   const donutData: PieChartData[] = useMemo(() => {
     const top = expenseByCategory.slice(0, 4);
@@ -395,7 +436,7 @@ const CategoryAnalytics = () => {
       )}
 
       {/* ── Hero Analytics Card ── */}
-      <View style={[styles.heroCard, { backgroundColor: colors.surface }]}>
+      <View style={[styles.heroCard, { backgroundColor: colors.surface }]} onLayout={onHeroLayout}>
         <View style={styles.heroHeader}>
           <View>
             <Text style={[styles.heroSubtitle, { color: colors.textMuted }]}>
@@ -537,9 +578,14 @@ const CategoryAnalytics = () => {
                   hideRules={false}
                   rulesColor={colors.surface2}
                   rulesType="solid"
+                  rulesLength={rulesLength}
                   xAxisColor="transparent"
                   yAxisColor="transparent"
                   yAxisTextStyle={{ color: colors.textMuted, fontSize: 10 }}
+                  yAxisLabelWidth={yAxisLabelWidth}
+                  yAxisLabelTexts={barYAxisLabelTexts}
+                  yAxisLabelPrefix=""
+                  yAxisLabelSuffix=""
                   xAxisLabelTextStyle={{
                     color: colors.textMuted,
                     fontSize: 10,
@@ -598,19 +644,30 @@ const CategoryAnalytics = () => {
                   hideRules={false}
                   rulesColor={colors.surface2}
                   rulesType="solid"
+                  rulesLength={rulesLength}
                   xAxisColor="transparent"
                   yAxisColor="transparent"
                   yAxisTextStyle={{ color: colors.textMuted, fontSize: 9 }}
+                  yAxisLabelWidth={yAxisLabelWidth}
+                  yAxisLabelTexts={lineYAxisLabelTexts}
+                  yAxisLabelPrefix=""
+                  yAxisLabelSuffix=""
                   xAxisLabelTextStyle={{
                     color: colors.textMuted,
                     fontSize: 9,
                   }}
+                  xAxisTextNumberOfLines={1}
+                  xAxisLabelsHeight={24}
+                  labelsExtraHeight={20}
                   formatYLabel={(val) => amount(Number(val), { compact: true })}
                   noOfSections={3}
                   maxValue={lineMaxValue}
                   overflowTop={20}
                   height={135}
                   adjustToWidth
+                  width={trendPlotWidth}
+                  parentWidth={heroAvailableWidth}
+                  initialSpacing={8}
                 />
               </View>
             )}
@@ -1071,6 +1128,7 @@ const styles = StyleSheet.create({
     padding: 18,
     borderRadius: 20,
     gap: 16,
+    overflow: "hidden",
   },
   heroHeader: {
     flexDirection: "row",
@@ -1113,6 +1171,8 @@ const styles = StyleSheet.create({
   chartBody: {
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+    width: "100%",
   },
   donutContainer: {
     flexDirection: "row",
@@ -1152,6 +1212,7 @@ const styles = StyleSheet.create({
   trendContainer: {
     width: "100%",
     gap: 10,
+    overflow: "hidden",
   },
   trendMetricsRow: {
     flexDirection: "row",

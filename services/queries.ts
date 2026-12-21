@@ -106,7 +106,8 @@ export function useMonthlySummary(
         await fetchAPI(`${API_URL}/transactions/summary?${params}`, "GET"),
       ),
     enabled: !!authenticate.Token,
-    staleTime: 30 * 1000,
+    staleTime: 60 * 1000,
+    placeholderData: (previousData) => previousData,
   });
 }
 
