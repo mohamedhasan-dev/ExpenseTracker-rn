@@ -18,7 +18,7 @@ import useTheme from "@/hooks/useTheme";
 import SegmentedToggle from "./components/SegmentedToggle";
 import AmountInput, { parseAmount } from "./components/AmountInput";
 import CategoryGrid from "./components/CategoryGrid";
-import StandardInput from "@/components/StandardInput";
+import StandardInput from "./components/StandardInput";
 import DatePickerRow from "./components/DatePickerRow";
 import PaymentSelector from "./components/PaymentSelector";
 import PrimaryButton from "@/components/PrimaryButton";

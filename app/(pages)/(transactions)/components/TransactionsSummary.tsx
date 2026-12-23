@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
-import amount from "../../services/amount";
+import amount from "@/services/amount";
 
 interface TransactionsSummaryProps {
   /** e.g. "Oct 2026", "Today", "This week", "12 Oct – 18 Oct" */

@@ -2,7 +2,7 @@ import { View, Text, StyleSheet } from "react-native";
 import React from "react";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
-import amount from "../../services/amount";
+import amount from "@/services/amount";
 import { formatRelativeDate, formatTime } from "@/services/date";
 import { isIncome } from "@/services/transactions";
 import type { Transaction } from "@/services/queries";

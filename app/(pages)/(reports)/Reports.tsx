@@ -10,7 +10,7 @@ import { router } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import useTheme from "@/hooks/useTheme";
 import ErrorBanner from "@/components/ErrorBanner";
-import amount from "../services/amount";
+import amount from "@/services/amount";
 import {
   useTransactions,
   errorMessage,
@@ -26,16 +26,16 @@ import {
   generateSpendingInsights,
   type CategoryBreakdownItem,
   type TimeBucket,
-} from "@/services/analytics";
+} from "./services/analytics";
 import { startOfMonth, startOfDay } from "@/services/date";
 
-import { AnalyticsDateFilter } from "@/components/reports/AnalyticsDateFilter";
-import { FinancialSummaryCards } from "@/components/reports/FinancialSummaryCards";
-import { IncomeExpenseComparison } from "@/components/reports/IncomeExpenseComparison";
-import { CategoryExpenseDonut } from "@/components/reports/CategoryExpenseDonut";
-import { SpendingTrends } from "@/components/reports/SpendingTrends";
-import { TopCategoriesList } from "@/components/reports/TopCategoriesList";
-import { SpendingInsights } from "@/components/reports/SpendingInsights";
+import { AnalyticsDateFilter } from "./components/AnalyticsDateFilter";
+import { FinancialSummaryCards } from "./components/FinancialSummaryCards";
+import { IncomeExpenseComparison } from "./components/IncomeExpenseComparison";
+import { CategoryExpenseDonut } from "./components/CategoryExpenseDonut";
+import { SpendingTrends } from "./components/SpendingTrends";
+import { TopCategoriesList } from "./components/TopCategoriesList";
+import { SpendingInsights } from "./components/SpendingInsights";
 
 const Reports = () => {
   const { colors } = useTheme();

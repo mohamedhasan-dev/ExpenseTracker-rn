@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 import * as SecureStore from "expo-secure-store";
-import loginFn, { signup as signupFn } from "../app/(auth)/services/login";
+import loginFn, { signup as signupFn } from "@/services/login";
 import { clearQueryCache } from "@/services/queryClient";
 
 /** login/signup never throw; on failure they resolve with a message to show */

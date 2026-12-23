@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import useTheme from "@/hooks/useTheme";
 import BottomSheet from "./BottomSheet";
-import SelectableCard from "@/components/SelectableCard";
+import SelectableCard from "./SelectableCard";
 import ErrorBanner from "@/components/ErrorBanner";
 import CategoryIconPicker from "./CategoryIconPicker";
 import {
@@ -24,7 +24,7 @@ import {
 import {
   suggestIcon,
   type IconName,
-} from "@/components/categoryIcons";
+} from "./categoryIcons";
 
 interface NewCategorySheetProps {
   visible: boolean;

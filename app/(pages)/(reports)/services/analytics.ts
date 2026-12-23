@@ -1,6 +1,6 @@
-import { startOfDay, addDays, startOfWeek, startOfMonth } from "./date";
-import type { Transaction } from "./queries";
-import { isIncome, toNumber } from "./transactions";
+import { startOfDay, addDays, startOfWeek, startOfMonth } from "@/services/date";
+import type { Transaction } from "@/services/queries";
+import { isIncome, toNumber } from "@/services/transactions";
 
 export type AnalyticsPeriodPreset =
   | "this_week"

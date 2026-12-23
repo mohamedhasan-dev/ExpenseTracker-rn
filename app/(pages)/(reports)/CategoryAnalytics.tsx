@@ -19,7 +19,7 @@ import BackButton from "@/components/BackButton";
 import PieChartComponent, { PieChartData } from "@/components/PieChart";
 import ProgressBar from "@/components/ProgressBar";
 import ErrorBanner from "@/components/ErrorBanner";
-import amount from "../services/amount";
+import amount from "@/services/amount";
 import {
   useTransactions,
   errorMessage,

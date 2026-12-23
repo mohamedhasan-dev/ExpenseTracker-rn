@@ -2,9 +2,9 @@ import { View, Text, StyleSheet } from "react-native";
 import React from "react";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
-import BlurCard from "@/components/BlurCard";
+import BlurCard from "./BlurCard";
 import Badge from "@/components/Badge";
-import amount, { splitAmount } from "../../services/amount";
+import amount, { splitAmount } from "@/services/amount";
 import ProgressBar from "@/components/ProgressBar";
 import {
   calculateFinancialPosition,

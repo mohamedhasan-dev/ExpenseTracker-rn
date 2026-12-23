@@ -107,7 +107,7 @@ export function staleDataMessage(error: unknown) {
   if (isNetworkError(error)) {
     return error.timedOut
       ? "Showing saved data (server is slow)."
-      : "Showing saved data (can't reach server).";
+      : "Showing saved data \n(can't reach server).";
   }
   if (isSessionExpired(error)) return "Showing saved data (session expired).";
   if (isApiError(error) && error.status >= 500) {

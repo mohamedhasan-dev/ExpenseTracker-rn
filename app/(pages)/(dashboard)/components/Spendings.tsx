@@ -5,7 +5,7 @@ import { router } from "expo-router";
 import useTheme from "@/hooks/useTheme";
 import PieChartComponent, { PieChartData } from "@/components/PieChart";
 import ProgressBar from "@/components/ProgressBar";
-import amount from "../../services/amount";
+import amount from "@/services/amount";
 import {
   getCategorySpendingInsight,
   type CategoryTotal,

@@ -6,7 +6,7 @@ import {
   ActivityIndicator,
   Pressable,
 } from "react-native";
-import SelectableCard, { CARD_WIDTH } from "@/components/SelectableCard";
+import SelectableCard, { CARD_WIDTH } from "./SelectableCard";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
 import { errorMessage, useCategories, type Category } from "@/services/queries";

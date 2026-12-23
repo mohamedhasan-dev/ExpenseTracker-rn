@@ -3,8 +3,8 @@ import { View, Text, StyleSheet, LayoutChangeEvent } from "react-native";
 import { LineChart } from "react-native-gifted-charts";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
-import amount from "@/app/(pages)/services/amount";
-import type { TimeBucket } from "@/services/analytics";
+import amount from "@/services/amount";
+import type { TimeBucket } from "../services/analytics";
 
 interface SpendingTrendsProps {
   buckets: TimeBucket[];

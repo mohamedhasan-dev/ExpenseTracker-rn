@@ -15,7 +15,7 @@ import DateTimePicker, {
 import useTheme from "@/hooks/useTheme";
 import {
   AnalyticsPeriodPreset,
-} from "@/services/analytics";
+} from "../services/analytics";
 import { formatShortDate } from "@/services/date";
 
 interface AnalyticsDateFilterProps {

@@ -12,7 +12,7 @@ import {
   ICON_GROUPS,
   searchIcons,
   type IconName,
-} from "@/components/categoryIcons";
+} from "./categoryIcons";
 
 interface CategoryIconPickerProps {
   selectedIcon: IconName | null;

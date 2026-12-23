@@ -3,8 +3,8 @@ import { View, Text, StyleSheet, Pressable } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import useTheme from "@/hooks/useTheme";
 import ProgressBar from "@/components/ProgressBar";
-import amount from "@/app/(pages)/services/amount";
-import type { CategoryBreakdownItem } from "@/services/analytics";
+import amount from "@/services/amount";
+import type { CategoryBreakdownItem } from "../services/analytics";
 
 interface TopCategoriesListProps {
   categories: CategoryBreakdownItem[];

@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import useTheme from "@/hooks/useTheme";
-import SelectableCard from "@/components/SelectableCard";
+import SelectableCard from "./SelectableCard";
 
 import type { PaymentMethod } from "@/services/queries";
 export type { PaymentMethod };
